@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LitePages | Hafif Web Mimarisi, Core Web Vitals ve Teknik SEO Rehberi</title>
+  <meta name="description" content="Milisaniyeler içinde açılan hafif web siteleri geliştirin. Core Web Vitals optimizasyonu, statik site mimarisi ve Googlebot dostu teknik SEO rehberleri.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://litepages.online/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://litepages.online/">
+  <meta property="og:title" content="LitePages | Hafif Web Mimarisi ve Teknik SEO Rehberi">
+  <meta property="og:description" content="Gereksiz kod yükünden arındırılmış, yüksek hızlı ve arama motorlarıyla tam uyumlu web mimarisi rehberleri.">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="LitePages">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LitePages | Hafif Web Mimarisi ve Teknik SEO">
+  <meta name="twitter:description" content="Core Web Vitals, statik HTML mimarisi ve JSON-LD Schema uygulama rehberleri.">
+
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- JSON-LD: WebSite + Organization + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://litepages.online/#organization",
+        "name": "LitePages",
+        "url": "https://litepages.online/",
+        "description": "Web performansı, hafif statik mimari ve teknik SEO standartları üzerine teknik yayın platformu."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://litepages.online/#website",
+        "url": "https://litepages.online/",
+        "name": "LitePages",
+        "inLanguage": "tr-TR",
+        "publisher": { "@id": "https://litepages.online/#organization" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Hafif (Lightweight) web mimarisi SEO sıralamalarını nasıl etkiler?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hafif web sayfaları daha az JavaScript ve CSS işlediği için TTFB, LCP ve INP metriklerini doğrudan iyileştirir. Bu durum Googlebot tarama bütçesinin verimli kullanılmasını sağlar ve sayfa deneyimi sinyallerini güçlendirir."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Statik HTML siteler Google tarafından dinamik sitelere göre daha mı hızlı indekslenir?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Evet. Sunucu tarafında veritabanı sorgusu beklemeden ve istemci tarafında ağır JavaScript render sürecine ihtiyaç duymadan doğrudan temiz HTML sunulduğu için Googlebot sayfayı ilk tarama aşamasında eksiksiz işler."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Her sayfada farklı Schema işaretlemesi kullanmak zorunlu mu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zorunlu değildir ancak sayfa türüne uygun benzersiz Schema kullanmak (örneğin ana sayfada WebSite, makalelerde Article ve BreadcrumbList) arama motorlarının sayfa bağlamını hatasız anlamasını sağlar."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="/" class="brand">Lite<span>Pages</span></a>
+    <nav aria-label="Ana Menü">
+      <ul>
+        <li><a href="/" class="active">Ana Sayfa</a></li>
+        <li><a href="/core-web-vitals.html">Core Web Vitals</a></li>
+        <li><a href="/statik-web-mimarisi.html">Statik Mimari</a></li>
+        <li><a href="/teknik-seo-schema.html">Teknik SEO & Schema</a></li>
+        <li><a href="/hakkimizda.html">Hakkımızda</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="badge">Web Performans & Teknik SEO Portalı</span>
+      <h1>Gereksiz Yükten Arındırılmış, Milisaniyeler İçinde Açılan Web Mimarisi</h1>
+      <p class="lead">
+        Modern web projelerinin büyük bölümü megabaytlarca kullanılmayan JavaScript ve bloklayıcı CSS dosyaları altında eziliyor. LitePages, arama motoru botlarının kusursuz taradığı, düşük gecikmeli ve sürdürülebilir web standartlarını pratik rehberlerle sunar.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Temel Teknik Rehberler</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <h3>Core Web Vitals Optimizasyon Rehberi</h3>
+            <p>LCP, INP ve CLS metriklerinin gerçek kullanıcı verileri (CrUX) üzerinden nasıl iyileştirileceğini, render engelleyici kaynakların nasıl temizleneceğini adım adım inceleyin.</p>
+          </div>
+          <a href="/core-web-vitals.html" class="card-link">Rehberi Oku →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Statik Web Mimarisi ve Edge Dağıtım</h3>
+            <p>Veritabanı darboğazı olmadan Git tabanlı dağıtım, CDN önbellekleme stratejileri ve sıfır sunucu bakım maliyetiyle yüksek trafik karşılama yöntemleri.</p>
+          </div>
+          <a href="/statik-web-mimarisi.html" class="card-link">Rehberi Oku →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Teknik SEO, Tarama Bütçesi ve JSON-LD Schema</h3>
+            <p>Canonical yönetimi, yinelenen içerik (duplicate content) koruması, semantik HTML5 yapısı ve Google Rich Results uyumlu yapısal veri kurulumu.</p>
+          </div>
+          <a href="/teknik-seo-schema.html" class="card-link">Rehberi Oku →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Neden Yalın Web Standartları?</h2>
+      <p style="color:#cbd5e1; max-width:820px; margin-bottom:20px;">
+        Arama motoru algoritmaları artık yalnızca anahtar kelime yoğunluğuna değil, kullanıcının sayfayla kurduğu fiziksel etkileşim hızına odaklanır. Ağır şablonlar ve kontrolsüz üçüncü parti betikler, mobil ağlarda ilk içerik boyamasını (FCP) saniyelerce geciktirir.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Sıfır Render Darboğazı</h3>
+          <p>Kritik CSS'in optimize edilmesi ve gereksiz harici font isteklerinin kaldırılmasıyla sayfa iskeleti ilk ağ paketinde tarayıcıya ulaşır.</p>
+        </div>
+        <div class="card">
+          <h3>Yüksek Tarama Verimliliği</h3>
+          <p>Temiz DOM ağacı ve belirgin iç link hiyerarşisi sayesinde Googlebot, ayrılan tarama bütçesini boşa harcamadan tüm alt sayfaları indeksler.</p>
+        </div>
+        <div class="card">
+          <h3>Sürdürülebilir Güvenlik</h3>
+          <p>İstemci tarafına doğrudan sunulan statik çıktılar, SQL enjeksiyonu veya eklenti zafiyetleri gibi klasik sunucu saldırı yüzeylerini ortadan kaldırır.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom:none;">
+    <div class="container">
+      <h2 class="section-title">Sıkça Sorulan Sorular</h2>
+      <details open>
+        <summary>Hafif (Lightweight) web mimarisi SEO sıralamalarını nasıl etkiler?</summary>
+        <p>Hafif web sayfaları daha az JavaScript ve CSS işlediği için TTFB, LCP ve INP metriklerini doğrudan iyileştirir. Bu durum Googlebot tarama bütçesinin verimli kullanılmasını sağlar ve sayfa deneyimi sinyallerini güçlendirir.</p>
+      </details>
+      <details>
+        <summary>Statik HTML siteler Google tarafından dinamik sitelere göre daha mı hızlı indekslenir?</summary>
+        <p>Evet. Sunucu tarafında veritabanı sorgusu beklemeden ve istemci tarafında ağır JavaScript render sürecine ihtiyaç duymadan doğrudan temiz HTML sunulduğu için Googlebot sayfayı ilk tarama aşamasında eksiksiz işler.</p>
+      </details>
+      <details>
+        <summary>Her sayfada farklı Schema işaretlemesi kullanmak zorunlu mu?</summary>
+        <p>Zorunlu değildir ancak sayfa türüne uygun benzersiz Schema kullanmak (örneğin ana sayfada WebSite, makalelerde Article ve BreadcrumbList) arama motorlarının sayfa bağlamını hatasız anlamasını sağlar.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-wrap">
+    <div>© 2026 LitePages (litepages.online). Tüm hakları saklıdır.</div>
+    <div class="footer-links">
+      <a href="/core-web-vitals.html">Core Web Vitals</a>
+      <a href="/statik-web-mimarisi.html">Statik Mimari</a>
+      <a href="/teknik-seo-schema.html">Teknik SEO</a>
+      <a href="/hakkimizda.html">Hakkımızda</a>
+      <a href="/sitemap.xml">Site Haritası</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
