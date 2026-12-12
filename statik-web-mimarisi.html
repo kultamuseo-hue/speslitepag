@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statik Web Mimarisi, Jamstack ve Edge CDN Dağıtımı | LitePages</title>
+  <meta name="description" content="Dinamik CMS sistemleri yerine statik HTML mimarisi ne zaman tercih edilmeli? Git tabanlı dağıtım, Edge önbellekleme ve TTFB avantajlarını keşfedin.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://litepages.online/statik-web-mimarisi.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://litepages.online/statik-web-mimarisi.html">
+  <meta property="og:title" content="Statik Web Mimarisi, Jamstack ve Edge CDN Dağıtımı">
+  <meta property="og:description" content="Sıfır veritabanı yüküyle küresel ölçekte hızlı yayın yapmanın modern yolu: Statik web mimarisi.">
+  <meta property="og:site_name" content="LitePages">
+
+  <link rel="stylesheet" href="/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://litepages.online/" },
+          { "@type": "ListItem", "position": 2, "name": "Statik Web Mimarisi", "item": "https://litepages.online/statik-web-mimarisi.html" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "Statik Web Mimarisi, Jamstack ve Edge CDN Dağıtımı",
+        "description": "Statik web sitelerinin çalışma mantığı, Edge CDN entegrasyonu ve geleneksel dinamik sunucularla teknik karşılaştırması.",
+        "inLanguage": "tr-TR",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "author": { "@type": "Organization", "name": "LitePages Editör Ekibi" },
+        "publisher": { "@type": "Organization", "name": "LitePages", "url": "https://litepages.online/" },
+        "mainEntityOfPage": "https://litepages.online/statik-web-mimarisi.html"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="/" class="brand">Lite<span>Pages</span></a>
+    <nav aria-label="Ana Menü">
+      <ul>
+        <li><a href="/">Ana Sayfa</a></li>
+        <li><a href="/core-web-vitals.html">Core Web Vitals</a></li>
+        <li><a href="/statik-web-mimarisi.html" class="active">Statik Mimari</a></li>
+        <li><a href="/teknik-seo-schema.html">Teknik SEO & Schema</a></li>
+        <li><a href="/hakkimizda.html">Hakkımızda</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb">
+    <a href="/">Ana Sayfa</a> › Statik Web Mimarisi
+  </div>
+
+  <article class="content">
+    <h1>Statik Web Mimarisi ve Edge Dağıtım: Sıfır Darboğazla Yayın</h1>
+    <p class="lead">
+      Geleneksel içerik yönetim sistemlerinde her ziyaretçi isteği, sunucu tarafında PHP veya benzeri bir çalışma zamanını tetikler, veritabanına onlarca sorgu atar ve HTML çıktısını o an üretir. Statik mimari bu maliyeti tamamen derleme (build) aşamasına taşır.
+    </p>
+
+    <h2>Statik ve Dinamik Mimari Karşılaştırması</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Kriter</th>
+          <th>Statik Mimari (HTML + CDN)</th>
+          <th>Klasik Dinamik CMS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>TTFB (İlk Bayt Süresi)</strong></td>
+          <td>20 – 80 ms (Edge noktasından)</td>
+          <td>300 – 1200 ms (Önbelleksiz)</td>
+        </tr>
+        <tr>
+          <td><strong>Trafik Patlaması Dayanımı</strong></td>
+          <td>CDN üzerinden sınırsıza yakın ölçekleme</td>
+          <td>CPU/RAM ve veritabanı bağlantı limiti</td>
+        </tr>
+        <tr>
+          <td><strong>Saldırı Yüzeyi</strong></td>
+          <td>Minimal (Sunucu tarafı kod çalıştırmaz)</td>
+          <td>Yüksek (Eklenti, admin paneli, SQL riski)</td>
+        </tr>
+        <tr>
+          <td><strong>Barındırma Maliyeti</strong></td>
+          <td>Çok düşük veya ücretsiz (GitHub Pages vb.)</td>
+          <td>VPS/Cloud sunucu ve bakım maliyeti</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Git Tabanlı Yayın Akışı (GitOps)</h2>
+    <p>
+      Statik bir web projesini GitHub deposunda tutmak, tüm tasarım ve içerik değişikliklerinin satır bazında sürümlenmesini sağlar. Hatalı bir güncelleme yapıldığında tek bir <code>git revert</code> komutuyla site saniyeler içinde önceki kararlı haline döner. FTP istemcileriyle dosya yükleme veya sunucu dosya izinleriyle uğraşma dönemi kapanır.
+    </p>
+
+    <h2>Edge Önbellekleme ve DNS Optimizasyonu</h2>
+    <p>
+      Statik dosyalarınızı GitHub Pages üzerinde barındırıp ön katmana global bir CDN ve DNS servisi (örneğin Cloudflare) yerleştirdiğinizde, Türkiye'deki bir kullanıcı sayfayı Amerika'daki ana sunucudan değil, İstanbul'daki uç (edge) sunucudan çeker. Bu yapı şu avantajları getirir:
+    </p>
+    <ul>
+      <li><strong>Brotli Sıkıştırma:</strong> HTML ve CSS dosyaları Gzip'e kıyasla %15-20 daha küçük boyutla iletilir.</li>
+      <li><strong>HTTP/3 (QUIC) Desteği:</strong> Özellikle mobil bağlantılarda paket kaybı yaşansa bile bağlantı kopmadan hızlı veri aktarımı sağlanır.</li>
+      <li><strong>Otomatik SSL/TLS:</strong> HTTPS yönlendirmesi ve HSTS başlıkları tek panelden kesintisiz yönetilir.</li>
+    </ul>
+
+    <div class="info-box">
+      <strong>Ne Zaman Statik Mimari Seçilmeli?</strong> Kurumsal tanıtım siteleri, dokümantasyon portalları, içerik odaklı bloglar, açılış sayfaları (landing pages) ve yüksek SEO rekabetine giren niş bilgi projeleri için statik mimari en verimli çözümdür.
+    </div>
+
+    <p>
+      Hazırladığınız statik sayfaların Googlebot tarafından eksiksiz anlaşılması için <a href="/teknik-seo-schema.html">Teknik SEO ve Schema Rehberi</a> içeriğimizi inceleyebilirsiniz.
+    </p>
+  </article>
+</main>
+
+<footer>
+  <div class="container footer-wrap">
+    <div>© 2026 LitePages (litepages.online).</div>
+    <div class="footer-links">
+      <a href="/">Ana Sayfa</a>
+      <a href="/core-web-vitals.html">Core Web Vitals</a>
+      <a href="/teknik-seo-schema.html">Teknik SEO</a>
+      <a href="/hakkimizda.html">Hakkımızda</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
