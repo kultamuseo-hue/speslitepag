@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Core Web Vitals Optimizasyonu: LCP, INP ve CLS Rehberi | LitePages</title>
+  <meta name="description" content="LCP, INP ve CLS metriklerini yeşil bölgeye taşıyın. Gerçek saha verileri, görsel önceliklendirme ve ana iş parçacığı optimizasyonu hakkında kapsamlı teknik rehber.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://litepages.online/core-web-vitals.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://litepages.online/core-web-vitals.html">
+  <meta property="og:title" content="Core Web Vitals Optimizasyonu: LCP, INP ve CLS Rehberi">
+  <meta property="og:description" content="Google sayfa deneyimi metriklerini laboratuvar ve saha verilerinde 100 puana yaklaştırmak için somut teknik adımlar.">
+  <meta property="og:site_name" content="LitePages">
+
+  <link rel="stylesheet" href="/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://litepages.online/" },
+          { "@type": "ListItem", "position": 2, "name": "Core Web Vitals Rehberi", "item": "https://litepages.online/core-web-vitals.html" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "Core Web Vitals Optimizasyonu: LCP, INP ve CLS Rehberi",
+        "description": "LCP, INP ve CLS metriklerinin teknik anatomisi ve tarayıcı düzeyinde iyileştirme yöntemleri.",
+        "inLanguage": "tr-TR",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "author": { "@type": "Organization", "name": "LitePages Editör Ekibi" },
+        "publisher": { "@type": "Organization", "name": "LitePages", "url": "https://litepages.online/" },
+        "mainEntityOfPage": "https://litepages.online/core-web-vitals.html"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="/" class="brand">Lite<span>Pages</span></a>
+    <nav aria-label="Ana Menü">
+      <ul>
+        <li><a href="/">Ana Sayfa</a></li>
+        <li><a href="/core-web-vitals.html" class="active">Core Web Vitals</a></li>
+        <li><a href="/statik-web-mimarisi.html">Statik Mimari</a></li>
+        <li><a href="/teknik-seo-schema.html">Teknik SEO & Schema</a></li>
+        <li><a href="/hakkimizda.html">Hakkımızda</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb">
+    <a href="/">Ana Sayfa</a> › Core Web Vitals Rehberi
+  </div>
+
+  <article class="content">
+    <h1>Core Web Vitals Optimizasyonu: LCP, INP ve CLS Metriklerini Yönetmek</h1>
+    <p class="lead">
+      Google'ın sayfa deneyimi değerlendirmesinde temel aldığı üç ana metrik olan LCP, INP ve CLS; bir web sitesinin yalnızca sunucu hızını değil, kullanıcının ekranındaki kararlılığı ve tepkiselliğini ölçer.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Metrik</th>
+          <th>Ölçtüğü Deneyim</th>
+          <th>İyi (Hedef)</th>
+          <th>İyileştirme Gereken</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>LCP</strong> (Largest Contentful Paint)</td>
+          <td>Yükleme Hızı</td>
+          <td>≤ 2.5 saniye</td>
+          <td>2.5 – 4.0 saniye</td>
+        </tr>
+        <tr>
+          <td><strong>INP</strong> (Interaction to Next Paint)</td>
+          <td>Etkileşim Tepkisi</td>
+          <td>≤ 200 ms</td>
+          <td>200 – 500 ms</td>
+        </tr>
+        <tr>
+          <td><strong>CLS</strong> (Cumulative Layout Shift)</td>
+          <td>Görsel Kararlılık</td>
+          <td>≤ 0.1</td>
+          <td>0.1 – 0.25</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>1. LCP (En Büyük İçerikli Boyama) Süresini Düşürmek</h2>
+    <p>
+      LCP, kullanıcının ilk bakışta gördüğü ekrandaki (viewport) en büyük metin bloğunun veya görselin tarayıcı tarafından boyanma süresidir. Bu sürenin uzamasındaki en yaygın sebep, tarayıcının ana görseli veya başlık fontunu çok geç keşfetmesidir.
+    </p>
+    <ul>
+      <li><strong>Öncelik İpucu Kullanın:</strong> Ekranın üst kısmındaki ana görsele <code>fetchpriority="high"</code> özniteliği ekleyin ve bu görselde kesinlikle <code>loading="lazy"</code> kullanmayın.</li>
+      <li><strong>Render Engelleyici Kaynakları Azaltın:</strong> Sayfanın ilk görünümünde kullanılmayan CSS dosyalarını bölün, üçüncü parti JavaScript dosyalarını <code>defer</code> ile erteleyin.</li>
+      <li><strong>Modern Görsel Formatları:</strong> JPEG ve PNG yerine AVIF veya WebP formatlarını tercih ederek dosya boyutunu ortalama %40 ile %65 arasında düşürün.</li>
+    </ul>
+
+    <pre><code><!-- Doğru LCP görsel yükleme örneği -->
+<img src="/assets/hero.webp" width="1200" height="630" fetchpriority="high" decoding="async" alt="Hafif web mimarisi diyagramı"></code></pre>
+
+    <h2>2. INP (Sonraki Boyamaya Kadar Etkileşim) İyileştirmesi</h2>
+    <p>
+      FID metriğinin yerini alan INP, kullanıcının sayfada geçirdiği tüm süre boyunca yaptığı tıklama, dokunma ve klavye girişlerine tarayıcının ne kadar hızlı görsel yanıt verdiğini ölçer. Yüksek INP değerleri neredeyse her zaman ana iş parçacığını (main thread) uzun süre kilitleyen JavaScript görevlerinden kaynaklanır.
+    </p>
+    <div class="info-box">
+      <strong>Kritik Kural:</strong> Tarayıcının ana iş parçacığında 50 milisaniyeden uzun süren her JavaScript bloğu "Long Task" olarak işaretlenir ve kullanıcının tıklamalarını bekletir. Büyük DOM yapıları (1500+ düğüm) stil hesaplama maliyetini katlayarak INP skorunu bozar.
+    </div>
+    <p>
+      Çözüm olarak; gereksiz DOM derinliğini azaltın, analitik veya reklam betiklerini kullanıcı etkileşiminden sonraya erteleyin ve karmaşık veri işleme görevlerini mümkünse Web Worker katmanına taşıyın.
+    </p>
+
+    <h2>3. CLS (Kümülatif Düzen Kayması) Sorununu Sıfırlamak</h2>
+    <p>
+      Sayfa yüklenirken aniden aşağı kayan butonlar veya geç açılan reklam alanları CLS skorunu yükseltir. Bunu önlemek için tüm görsel, video ve iframe etiketlerinde <code>width</code> ve <code>height</code> değerlerini HTML içinde açıkça tanımlayın. CSS tarafında <code>aspect-ratio</code> kullanımı, esnek (responsive) tasarımlarda yer tutucu alanı önceden rezerve eder.
+    </p>
+
+    <p>
+      Performans mimarisinin sunucu ve dağıtım tarafındaki karşılığını incelemek için <a href="/statik-web-mimarisi.html">Statik Web Mimarisi</a> rehberine geçebilirsiniz.
+    </p>
+  </article>
+</main>
+
+<footer>
+  <div class="container footer-wrap">
+    <div>© 2026 LitePages (litepages.online).</div>
+    <div class="footer-links">
+      <a href="/">Ana Sayfa</a>
+      <a href="/statik-web-mimarisi.html">Statik Mimari</a>
+      <a href="/teknik-seo-schema.html">Teknik SEO</a>
+      <a href="/hakkimizda.html">Hakkımızda</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
