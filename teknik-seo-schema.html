@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teknik SEO, Duplicate Content Koruması ve JSON-LD Schema | LitePages</title>
+  <meta name="description" content="Yinelenen içerik (duplicate content) cezasından kaçınma, canonical etiket kullanımı, robots.txt kuralları ve Google uyumlu JSON-LD Schema uygulama standartları.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://litepages.online/teknik-seo-schema.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://litepages.online/teknik-seo-schema.html">
+  <meta property="og:title" content="Teknik SEO, Duplicate Content Koruması ve JSON-LD Schema">
+  <meta property="og:description" content="Googlebot'un sitenizi hatasız taraması ve her sayfayı benzersiz indekslemesi için temel teknik SEO kontrol listesi.">
+  <meta property="og:site_name" content="LitePages">
+
+  <link rel="stylesheet" href="/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://litepages.online/" },
+          { "@type": "ListItem", "position": 2, "name": "Teknik SEO ve Schema", "item": "https://litepages.online/teknik-seo-schema.html" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "Teknik SEO, Duplicate Content Koruması ve JSON-LD Schema",
+        "description": "Arama motoru botları için temiz URL mimarisi, canonical sinyalleri ve yapısal veri standartları.",
+        "inLanguage": "tr-TR",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "author": { "@type": "Organization", "name": "LitePages Editör Ekibi" },
+        "publisher": { "@type": "Organization", "name": "LitePages", "url": "https://litepages.online/" },
+        "mainEntityOfPage": "https://litepages.online/teknik-seo-schema.html"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="/" class="brand">Lite<span>Pages</span></a>
+    <nav aria-label="Ana Menü">
+      <ul>
+        <li><a href="/">Ana Sayfa</a></li>
+        <li><a href="/core-web-vitals.html">Core Web Vitals</a></li>
+        <li><a href="/statik-web-mimarisi.html">Statik Mimari</a></li>
+        <li><a href="/teknik-seo-schema.html" class="active">Teknik SEO & Schema</a></li>
+        <li><a href="/hakkimizda.html">Hakkımızda</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb">
+    <a href="/">Ana Sayfa</a> › Teknik SEO & Schema
+  </div>
+
+  <article class="content">
+    <h1>Teknik SEO, Duplicate Content Koruması ve JSON-LD Schema Mimarisi</h1>
+    <p class="lead">
+      Kaliteli içerik üretmek tek başına yeterli değildir; bu içeriğin arama motoru botlarına çelişkisiz, tekil ve yapılandırılmış bir biçimde sunulması gerekir. Özellikle yeniden yapılandırılan alan adlarında teknik tutarlılık indeks hızını doğrudan belirler.
+    </p>
+
+    <h2>1. Yinelenen İçerik (Duplicate Content) Nasıl Önlenir?</h2>
+    <p>
+      Googlebot aynı metin bloğunu farklı URL adreslerinde gördüğünde hangi sayfanın asıl kaynak olduğuna karar vermekte zorlanır ve tarama bütçesini böler. Bunu kesin olarak önlemek için dört temel kural uygulanmalıdır:
+    </p>
+    <ol>
+      <li><strong>Self-Referencing Canonical:</strong> Her sayfa kendi kesin HTTPS URL'ini <code><link rel="canonical" href="..."></code> etiketiyle beyan etmelidir.</li>
+      <li><strong>Tek Protokol ve Host Kuralı:</strong> <code>http://</code> ve <code>www</code> varyasyonları 301 kalıcı yönlendirmesiyle tek bir ana adrese (<code>https://litepages.online</code>) bağlanmalıdır.</li>
+      <li><strong>Benzersiz Meta ve H1 Etiketleri:</strong> Sitedeki hiçbir iki sayfa aynı <code><title></code>, <code>meta description</code> veya <code><h1></code> başlığını paylaşmamalıdır.</li>
+      <li><strong>Özgün İçerik Derinliği:</strong> Şablon cümleleri kopyalamak yerine her URL ayrı bir kullanıcı niyetine (search intent) odaklanmalıdır.</li>
+    </ol>
+
+    <h2>2. JSON-LD ile Yapısal Veri (Schema.org) Entegrasyonu</h2>
+    <p>
+      Google, yapısal veri formatları arasında HTML kodunu kirletmeyen ve bakımı en kolay yöntem olan <strong>JSON-LD</strong> formatını önerir. Sayfanın <code><head></code> bölümünde yer alan bir <code>@graph</code> bloğu içine birden fazla şemayı (örneğin <code>BreadcrumbList</code> ve <code>Article</code>) tek seferde tanımlayabilirsiniz.
+    </p>
+
+    <pre><code><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Sayfa Başlığı",
+  "inLanguage": "tr-TR",
+  "datePublished": "2026-12-12",
+  "author": { "@type": "Organization", "name": "LitePages" }
+}
+</script></code></pre>
+
+    <h2>3. Semantik HTML5 ve Bot Tarama Hiyerarşisi</h2>
+    <p>
+      Tüm sayfayı yalnızca <code><div></code> etiketleriyle örmek yerine <code><header></code>, <code><nav></code>, <code><main></code>, <code><article></code> ve <code><footer></code> etiketlerini kullanmak, arama motorlarının ana içerikle navigasyon bloklarını anında ayırt etmesini sağlar. Başlık etiketleri (H1 → H2 → H3) hiyerarşi atlamadan sıralanmalıdır.
+    </p>
+
+    <p>
+      Sitenizin hız metriklerini iyileştirmek için <a href="/core-web-vitals.html">Core Web Vitals Rehberi</a> sayfamıza göz atabilirsiniz.
+    </p>
+  </article>
+</main>
+
+<footer>
+  <div class="container footer-wrap">
+    <div>© 2026 LitePages (litepages.online).</div>
+    <div class="footer-links">
+      <a href="/">Ana Sayfa</a>
+      <a href="/core-web-vitals.html">Core Web Vitals</a>
+      <a href="/statik-web-mimarisi.html">Statik Mimari</a>
+      <a href="/hakkimizda.html">Hakkımızda</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
